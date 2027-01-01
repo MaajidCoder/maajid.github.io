@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orbit · NASA Image Search</title>
+  </head>
+  <body>
+    <h1>Orbit · NASA Images</h1>
+    <form action="">
+      <input
+        type="text"
+        id="search-input"
+        required
+        value="Saturn"
+        placeholder="Search for images"
+      />
+      <button id="search-button">Search</button>
+    </form>
+    <p id="statusText" role="status"></p>
+    <main></main>
+    <style>
+      body {
+        background: #10131c;
+        color: white;
+        font: 16px system-ui;
+        margin: 5vw;
+      }
+      input {
+        color: #fff;
+        background: #232940;
+      }
+      input,
+      button {
+        padding: 14px;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        max-width: 55%;
+      }
+      button {
+        background: #aed9ff;
+        cursor: pointer;
+      }
+      main {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+        gap: 24px;
+      }
+      a {
+        color: white;
+        text-decoration: none;
+      }
+      img {
+        width: 100%;
+        height: 230px;
+        object-fit: cover;
+        border-radius: 10px;
+        display: block;
+        margin-bottom: 12px;
+      }
+    </style>
+    <script>
+      let seq = 0;
+      document.querySelector("form").onsubmit = async (e) => {
+        e.preventDefault();
+        let id = ++seq,
+          main = document.querySelector("main"),
+          q = document.querySelector("input").value.trim();
+        main.replaceChildren();
+        statusText.textContent = "Searching NASA…";
+        try {
+          let r = await fetch(
+            "https://images-api.nasa.gov/search?q=" +
+              encodeURIComponent(q) +
+              "&media_type=image",
+          );
+          let items = (await r.json()).collection.items;
+          if (id !== seq) return;
+          for (let item of items.filter((i) => i.links?.length).slice(0, 24)) {
+            let a = document.createElement("a"),
+              im = new Image(),
+              d = item.data[0];
+            a.href =
+              "https://images.nasa.gov/details/" +
+              encodeURIComponent(d.nasa_id);
+            im.src = item.links[0].href.replace("http:", "https:");
+            im.loading = "lazy";
+            im.alt = d.title;
+            a.append(im, d.title);
+            main.append(a);
+          }
+          statusText.textContent = main.children.length
+            ? "Select a photo for NASA credits and details."
+            : "No matches. Try Mars.";
+        } catch {
+          if (id === seq)
+            statusText.textContent = "NASA is unavailable. Please try again.";
+        }
+      };
+      document.querySelector("form").requestSubmit();
+    </script>
+  </body>
+</html>

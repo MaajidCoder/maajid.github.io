@@ -1,0 +1,173 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  background: linear-gradient(135deg, var(--tone), #f7f8fb 68%);
+  color: #132338;
+  min-height: 100vh;
+  margin: auto;
+  width: min(90%, 900px);
+  padding: 36px 0;
+  font: 16px/1.55 system-ui;
+}
+a {
+  color: inherit;
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+h1 {
+  letter-spacing: -0.055em;
+  font-size: clamp(36px, 6vw, 64px);
+  margin: 30px 0 0;
+}
+p {
+  margin: 0 0 22px;
+  color: #415268;
+}
+section {
+  padding: 26px;
+  border-radius: 22px;
+  background: #ffffffed;
+  box-shadow: 0 12px 44px #26335310;
+  min-width: 0;
+}
+main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+button,
+select,
+input,
+textarea {
+  padding: 12px;
+  border-radius: 10px;
+  font: inherit;
+  max-width: 100%;
+  border: 1px solid #dce2eb;
+  background: white;
+  color: inherit;
+}
+button {
+  background: #182a42;
+  color: white;
+  cursor: pointer;
+  border: none;
+  margin: 4px 0;
+}
+button:hover {
+  background: #304e74;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+textarea {
+  width: 100%;
+  min-height: 115px;
+}
+h2 {
+  margin: 0 0 14px;
+  letter-spacing: -0.04em;
+}
+output {
+  display: block;
+  font-size: 42px;
+  font-weight: 750;
+  letter-spacing: -0.05em;
+}
+progress {
+  width: 100%;
+  accent-color: #176b64;
+  height: 20px;
+}
+article {
+  padding: 12px 0;
+  border-bottom: 1px solid #e1e6eb;
+}
+small {
+  display: block;
+  color: #45576d;
+  margin: 10px 0;
+}
+#seats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+#seats button {
+  padding: 9px;
+  background: #dfebf9;
+  color: #142135;
+}
+#seats button[aria-pressed="true"] {
+  background: #176b64;
+  color: white;
+}
+#seats button:disabled {
+  background: #ccc;
+}
+@media (max-width: 650px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+  section {
+    padding: 20px;
+  }
+}
+:root {
+  color-scheme: dark;
+}
+body {
+  background: radial-gradient(
+    ellipse at 15% 0%,
+    color-mix(in srgb, var(--tone) 19%, #070914),
+    #080b17 70%
+  );
+  color: #f6f7ff;
+}
+p,
+small {
+  color: #bfc6da;
+}
+section {
+  background: #151929;
+  border: 1px solid #33394c;
+}
+textarea,
+input,
+select {
+  background: #0e1221;
+  border-color: #424860;
+}
+button {
+  background: var(--tone);
+  color: #111626;
+  font-weight: 600;
+}
+button:hover {
+  background: white;
+}
+article {
+  border-color: #353b50;
+}
+output {
+  color: var(--tone);
+}
+progress {
+  accent-color: var(--tone);
+}
+#seats button {
+  background: #323f5a;
+  color: #fff;
+}
+#seats button:disabled {
+  background: #444;
+}
+#seats button[aria-pressed="true"] {
+  background: #7af5cb;
+  color: #102434;
+}

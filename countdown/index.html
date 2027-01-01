@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Milestones</title
+  ><link rel="stylesheet" href="../demo.css" /><link
+    rel="stylesheet"
+    href="css/style.css"
+  />
+  <body style="--tone: #9ce4ff">
+    <nav><a href="../#work">← All projects</a>Local time</nav>
+    <h1>Milestones</h1>
+    <p>
+      Track a deadline or copy a link that counts down to the same instant in
+      any time zone.
+    </p>
+    <section>
+      <h2 id="titleText"></h2>
+      <div id="digits"></div>
+      <small id="when"></small>
+    </section>
+    <form>
+      <input
+        required
+        maxlength="45"
+        placeholder="Event name"
+        aria-label="Event name"
+      /><input type="datetime-local" required aria-label="Deadline" /><button>
+        Set event
+      </button>
+    </form>
+    <button id="share">Copy event link</button>
+    <button id="reset">Next New Year</button>
+    <p role="status" id="notice"></p>
+    <script src="js/script.js"></script>
+  </body>
+</html>

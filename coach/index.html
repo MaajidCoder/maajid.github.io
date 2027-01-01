@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Career Coach · Demo</title
+  ><link rel="stylesheet" href="../demo.css" />
+  <body style="--tone: #ffe2c3">
+    <nav><a href="../#work">← All projects</a>Interactive demo</nav>
+    <h1>Career Coach</h1>
+    <p>
+      Compare skills in a job description and a résumé. Keyword matching runs in
+      your browser.
+    </p>
+    <main>
+      <section>
+        <h2>Job description</h2>
+        <textarea id="job" aria-label="Job description">
+Full stack engineer with React, Node.js, SQL, Docker, AWS and Python.</textarea
+        >
+        <h2>Résumé text</h2>
+        <textarea id="cv" aria-label="Résumé text">
+Built a React dashboard with Node.js, SQL and AWS.</textarea
+        ><button id="run">Compare skills</button>
+      </section>
+      <section>
+        <h2>Skill coverage</h2>
+        <output id="score"></output><progress id="bar" max="100"></progress>
+        <article id="found"></article>
+        <article id="missing"></article>
+        <small
+          >Checks a fixed vocabulary of common engineering skills. This is not a
+          hiring prediction. Text stays on this page.</small
+        >
+      </section>
+      <script>
+        const skills =
+          "JavaScript|TypeScript|Python|Java|C++|C#|SQL|React|Node.js|Express|MongoDB|MySQL|PostgreSQL|FastAPI|Docker|AWS|Azure|Git|Linux|HTML|CSS|Kubernetes|Go|Redis|Firebase|Vue|Angular|Django|Spring|Next.js|GraphQL|REST|Figma|Rust|PHP|Jenkins|Terraform|Pandas|TensorFlow|Tailwind".split(
+            "|",
+          );
+        function match(t) {
+          let words = t
+            .toLowerCase()
+            .replace(/(react|node|express|next)\.?js\b/g, "$1")
+            .split(/[^a-z+#]+/);
+          return skills.filter((s) =>
+            words.includes(s.toLowerCase().replace(".js", "")),
+          );
+        }
+        run.onclick = () => {
+          let a = match(job.value),
+            b = match(cv.value),
+            yes = a.filter((x) => b.includes(x)),
+            no = a.filter((x) => !b.includes(x));
+          bar.value = a.length ? Math.round((yes.length / a.length) * 100) : 0;
+          score.textContent = a.length ? bar.value + "%" : "No known skills";
+          found.textContent = "Matched · " + (yes.join(", ") || "None");
+          missing.textContent = "Review · " + (no.join(", ") || "None");
+        };
+        run.click();
+      </script>
+    </main>
+  </body>
+</html>

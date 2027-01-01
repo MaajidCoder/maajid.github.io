@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>LOOP · Demo</title
+  ><link rel="stylesheet" href="../demo.css" />
+  <body style="--tone: #ffd9d3">
+    <nav><a href="../#work">← All projects</a>Interactive demo</nav>
+    <h1>LOOP</h1>
+    <p>
+      Explore sample customer feedback by channel and track unresolved reports.
+    </p>
+    <main>
+      <section>
+        <h2>Open reports</h2>
+        <select id="channel" aria-label="Channel">
+          <option>All channels</option>
+          <option>Email</option>
+          <option>Chat</option></select
+        ><output id="num"></output>
+        <div id="bars"></div>
+      </section>
+      <section>
+        <h2>Feedback inbox</h2>
+        <div id="inbox"></div>
+      </section>
+      <script>
+        let data = [
+          ["Email", "Billing", "My invoice has two renewal fees."],
+          ["Chat", "Performance", "Search takes ten seconds."],
+          ["Email", "Access", "Reset link expired."],
+          ["Chat", "Billing", "Where can I download a receipt?"],
+          ["Email", "Performance", "Dashboard hangs on mobile."],
+          ["Chat", "Access", "Invite link fails."],
+        ];
+        function draw() {
+          let rows = data.filter(
+              (r) => !channel.selectedIndex || r[0] === channel.value,
+            ),
+            open = rows.filter((r) => !r[3]);
+          num.textContent = open.length + " / " + rows.length;
+          bars.replaceChildren();
+          inbox.replaceChildren();
+          for (let k of ["Billing", "Performance", "Access"]) {
+            let n = open.filter((r) => r[1] === k).length,
+              p = document.createElement("progress");
+            p.max = rows.length;
+            p.value = n;
+            bars.append(k + " · " + n, p);
+          }
+          for (let r of rows) {
+            let a = document.createElement("article"),
+              b = document.createElement("button");
+            b.textContent = r[3] ? "Reopen" : "Resolve";
+            b.onclick = () => {
+              r[3] = !r[3];
+              draw();
+            };
+            a.append(r[0] + " · " + r[2], document.createElement("br"), b);
+            inbox.append(a);
+          }
+        }
+        channel.onchange = draw;
+        draw();
+      </script>
+    </main>
+  </body>
+</html>

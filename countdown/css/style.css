@@ -1,0 +1,33 @@
+section {
+  text-align: center;
+  background: linear-gradient(115deg, #14253a, #231d43);
+}
+#digits {
+  display: flex;
+  justify-content: space-evenly;
+  font: 600 clamp(24px, 6vw, 64px) monospace;
+  color: var(--tone);
+}
+small {
+  font: 14px system-ui;
+}
+form {
+  margin: 22px 0 10px;
+}
+h2 {
+  overflow-wrap: anywhere;
+}
+input {
+  margin: 4px 0;
+}
+#notice {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 540px) {
+  section {
+    padding: 12px;
+  }
+  #digits small {
+    font-size: 11px;
+  }
+}

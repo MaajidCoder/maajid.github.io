@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>CampusHub · Demo</title
+  ><link rel="stylesheet" href="../demo.css" />
+  <body style="--tone: #c2f1de">
+    <nav><a href="../#work">← All projects</a>Interactive demo</nav>
+    <h1>CampusHub</h1>
+    <p>Explore a sample student account. Changes reset on refresh.</p>
+    <main>
+      <section>
+        <h2>Attendance planner</h2>
+        <select id="course" aria-label="Course">
+          <option>Computer networks</option>
+          <option>Database systems</option>
+          <option>Algorithms</option></select
+        ><output id="pct"></output><progress max="100" id="level"></progress>
+        <p id="advice"></p>
+        <button id="attend">+ Present</button>
+        <button id="miss">+ Absent</button>
+      </section>
+      <section>
+        <h2>Campus events</h2>
+        <div id="events"></div>
+        <small id="count"></small>
+      </section>
+      <script>
+        let records = [
+            [32, 40],
+            [26, 36],
+            [36, 38],
+          ],
+          joined = new Set();
+        function draw() {
+          let [a, b] = records[course.selectedIndex];
+          level.value = (a / b) * 100;
+          pct.textContent = level.value.toFixed(1) + "%";
+          advice.textContent =
+            a +
+            " of " +
+            b +
+            " classes · " +
+            (4 * a >= 3 * b
+              ? "At or above 75%"
+              : "Attend the next " + (3 * b - 4 * a) + " to reach 75%");
+        }
+        course.onchange = draw;
+        attend.onclick = () => {
+          records[course.selectedIndex][0]++;
+          miss.click();
+        };
+        miss.onclick = () => {
+          records[course.selectedIndex][1]++;
+          draw();
+        };
+        draw();
+        for (let name of [
+          "Hack night · Friday",
+          "Robotics lab · Saturday",
+          "Alumni panel · Sunday",
+        ]) {
+          let row = document.createElement("article"),
+            b = document.createElement("button");
+          row.append(name, document.createElement("br"), b);
+          events.append(row);
+          b.textContent = "Register";
+          b.onclick = () => {
+            if (joined.has(name)) joined.delete(name);
+            else joined.add(name);
+            b.textContent = joined.has(name)
+              ? "Cancel registration"
+              : "Register";
+            document.getElementById("count").textContent =
+              joined.size + " events booked";
+          };
+        }
+      </script>
+    </main>
+  </body>
+</html>

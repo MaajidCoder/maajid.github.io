@@ -1,0 +1,158 @@
+<!doctype html><meta charset="utf-8" /><meta
+  name="viewport"
+  content="width=device-width,initial-scale=1"
+/><title>Expense Tracker · Local demo</title>
+<style>
+  body {
+    margin: 6vh auto;
+    padding: 20px;
+    max-width: 700px;
+    background: #edf2ed;
+    color: #153d32;
+    font: 16px system-ui;
+  }
+  section {
+    background: #134636;
+    color: white;
+    border-radius: 18px;
+    padding: 25px;
+  }
+  strong {
+    display: block;
+    font-size: 36px;
+  }
+  form,
+  article {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  article {
+    border-bottom: 1px solid #cad7cd;
+    padding-bottom: 12px;
+  }
+  input,
+  select,
+  button {
+    font: inherit;
+    border: 0;
+    padding: 11px;
+    border-radius: 9px;
+    min-width: 0;
+  }
+  button {
+    background: #c1ed9d;
+    cursor: pointer;
+  }
+  span {
+    margin-left: auto;
+  }
+  small {
+    display: block;
+    margin: 10px 0;
+  }
+</style>
+<h1>Expense Tracker</h1>
+<p>Sample ledger · Changes stay in this browser.</p>
+<section>
+  Balance<strong></strong>
+  <div></div>
+</section>
+<form>
+  <input
+    placeholder="Description"
+    required
+    maxlength="45"
+    aria-label="Description"
+  /><input
+    type="number"
+    min=".01"
+    max="99999999"
+    step=".01"
+    required
+    placeholder="Amount ₹"
+    aria-label="Amount"
+  /><select aria-label="Type">
+    <option>Expense</option>
+    <option>Income</option></select
+  ><button>Add</button>
+</form>
+<h2>Transactions</h2>
+<main></main>
+<button id="reset">Restore sample data</button>
+<script>
+  const sample = [
+      ["Freelance", 1800000],
+      ["Travel", -125000],
+      ["Groceries", -230000],
+    ],
+    money = (n) =>
+      (n / 100).toLocaleString("en-IN", { style: "currency", currency: "INR" }),
+    $ = (s) => document.querySelector(s);
+  let rows = JSON.parse(localStorage.ledger || JSON.stringify(sample));
+  function render() {
+    localStorage.ledger = JSON.stringify(rows);
+    let plus = 0,
+      minus = 0;
+    $("main").replaceChildren();
+    rows.forEach(([name, n], i) => {
+      if (n > 0) plus += n;
+      else minus -= n;
+      let a = document.createElement("article"),
+        b = document.createElement("button"),
+        s = document.createElement("span");
+      s.textContent = money(n);
+      b.textContent = "Delete";
+      b.onclick = () => {
+        rows.splice(i, 1);
+        render();
+      };
+      a.append(name, s, b);
+      $("main").append(a);
+    });
+    $("strong").textContent = money(plus - minus);
+    $("div").textContent =
+      "Income " + money(plus) + " · Expenses " + money(minus);
+  }
+  $("form").onsubmit = (e) => {
+    e.preventDefault();
+    let [a, b, c] = e.target.elements;
+    if (!a.value.trim()) return;
+    rows.unshift([
+      a.value.trim(),
+      Math.round(b.value * 100) * (c.selectedIndex ? 1 : -1),
+    ]);
+    e.target.reset();
+    render();
+  };
+  $("#reset").onclick = () => {
+    rows = sample.slice();
+    render();
+  };
+  render();
+</script>
+<style>
+  :root {
+    color-scheme: dark;
+  }
+  body {
+    background: #09191c;
+    color: #eff;
+  }
+  section {
+    background: #144741;
+  }
+  input,
+  select {
+    background: #1e3034;
+    color: #fff;
+  }
+  button {
+    color: #142620;
+  }
+  article {
+    border-color: #35474b;
+  }
+</style>

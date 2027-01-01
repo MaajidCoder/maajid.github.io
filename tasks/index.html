@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Sprint Board</title
+  ><link rel="stylesheet" href="../demo.css" /><link
+    rel="stylesheet"
+    href="style.css"
+  />
+  <body style="--tone: #c7b5ff">
+    <nav><a href="../#work">← All projects</a>Saved on this device</nav>
+    <h1>Sprint Board</h1>
+    <p>Drag a card or use its arrows to change stages.</p>
+    <form>
+      <input
+        id="todoInput"
+        required
+        maxlength="80"
+        placeholder="Task title"
+        aria-label="Task title"
+      /><select id="priority" aria-label="Priority">
+        <option>Normal</option>
+        <option>High</option></select
+      ><button id="addBtn">Add task</button>
+    </form>
+    <small id="summary"></small>
+    <main></main>
+    <button id="undo" disabled>Undo last change</button>
+    <script src="script.js"></script>
+  </body>
+</html>

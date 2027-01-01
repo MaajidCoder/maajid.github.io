@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Bus Ticket Booking · Demo</title
+  ><link rel="stylesheet" href="../demo.css" />
+  <body style="--tone: #c8e4ff">
+    <nav><a href="../#work">← All projects</a>Interactive demo</nav>
+    <h1>Bus Ticket Booking</h1>
+    <p>Pick a route and seats to preview your fare. Sample trips only.</p>
+    <main>
+      <section>
+        <h2>Choose seats</h2>
+        <div id="seats"></div>
+        <small>Grey seats are taken. Select up to six seats.</small>
+      </section>
+      <section>
+        <h2>Trip summary</h2>
+        <select id="route" aria-label="Route">
+          <option value="720">Madurai → Chennai</option>
+          <option value="480">Tirunelveli → Madurai</option>
+          <option value="850">Chennai → Bengaluru</option>
+        </select>
+        <article id="chosen"></article>
+        <output id="fare"></output
+        ><button id="book">Confirm demo booking</button>
+        <p id="receipt" role="status"></p>
+      </section>
+      <script>
+        let taken = {},
+          pick = [];
+        function render() {
+          let cost = +route.value;
+          seats.replaceChildren();
+          for (let i = 1; i <= 24; i++) {
+            let b = document.createElement("button");
+            b.textContent = i;
+            if (i % 4 === 3) b.style.gridColumn = 4;
+            let active = pick.includes(i);
+            b.setAttribute("aria-pressed", active);
+            b.disabled =
+              [3, 8, 12, 15, 21, ...(taken[cost] || [])].includes(i) ||
+              (!active && pick.length >= 6);
+            b.onclick = () => {
+              pick = active ? pick.filter((n) => n !== i) : [...pick, i];
+              receipt.textContent = "";
+              render();
+            };
+            seats.append(b);
+          }
+          chosen.textContent = pick.length
+            ? "Seats " + pick.join(", ") + " · ₹" + cost + " each"
+            : "₹" + cost + " per seat";
+          fare.textContent = "₹" + cost * pick.length;
+          book.disabled = !pick.length;
+        }
+        route.onchange = () => {
+          pick = [];
+          receipt.textContent = "";
+          render();
+        };
+        book.onclick = () => {
+          receipt.textContent =
+            "Demo confirmed · Seats " +
+            pick.join(", ") +
+            " · " +
+            fare.textContent +
+            ". No charge.";
+          taken[route.value] = [...(taken[route.value] || []), ...pick];
+          pick = [];
+          render();
+        };
+        render();
+      </script>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>StudyArena · Demo</title
+  ><link rel="stylesheet" href="../demo.css" />
+  <body style="--tone: #e0d4ff">
+    <nav><a href="../#work">← All projects</a>Interactive demo</nav>
+    <h1>StudyArena</h1>
+    <p>Run a focus session and track your daily goal on this device.</p>
+    <main>
+      <section>
+        <h2>Focus timer</h2>
+        <select aria-label="Duration" id="duration">
+          <option value="25">25 minutes</option>
+          <option value="50">50 minutes</option>
+          <option value="5">5 minutes</option>
+          <option value="0.1">6-second demo</option></select
+        ><output id="clock"></output><button id="toggle">Start</button>
+        <button id="restart">Reset</button>
+      </section>
+      <section>
+        <h2>Today's progress</h2>
+        <output id="total"></output><progress id="meter" max="3600"></progress
+        ><small>Daily goal · 60 minutes</small>
+        <div id="logbook"></div>
+      </section>
+      <script>
+        let end = 0,
+          left,
+          historyRows = JSON.parse(localStorage.focusRows || "[]");
+        function resetTimer() {
+          end = 0;
+          left = duration.value * 60000;
+          toggle.textContent = "Start";
+          draw();
+        }
+        function draw() {
+          if (end) {
+            left = Math.max(0, end - Date.now());
+            if (!left) {
+              historyRows.unshift([
+                new Date().toLocaleDateString(),
+                duration.value * 60,
+              ]);
+              localStorage.focusRows = JSON.stringify(historyRows);
+              resetTimer();
+              toggle.textContent = "Completed · Start again";
+              return;
+            }
+          }
+          let n = Math.ceil(left / 1000);
+          clock.textContent = [Math.floor(n / 60), n % 60]
+            .map((x) => String(x).padStart(2, "0"))
+            .join(":");
+          let today = historyRows.filter(
+              (r) => r[0] === new Date().toLocaleDateString(),
+            ),
+            s = today.reduce((a, r) => a + r[1], 0);
+          meter.value = s;
+          total.textContent = Math.floor(s / 60) + "m " + (s % 60) + "s";
+          logbook.textContent = today.length + " sessions completed";
+        }
+        toggle.onclick = () => {
+          if (end) {
+            left = Math.max(1, end - Date.now());
+            end = 0;
+            toggle.textContent = "Resume";
+          } else {
+            end = Date.now() + left;
+            toggle.textContent = "Pause";
+          }
+        };
+        duration.onchange = restart.onclick = resetTimer;
+        resetTimer();
+        setInterval(draw, 300);
+      </script>
+    </main>
+  </body>
+</html>

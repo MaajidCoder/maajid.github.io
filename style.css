@@ -396,3 +396,7 @@ li::marker {
   box-shadow: 0 22px 60px #040615aa, 18px 2px 48px #45edff21, -14px -6px 44px #ab73ff35;
 }
 #contact > div:first-child a {display:inline-block; margin: 5px 0}
+:root { color-scheme: only dark; }
+.brand img { height:46px; flex-shrink:0; object-fit:cover; }
+.portrait { display:block; min-width:0; object-fit:cover; }
+.button { -webkit-text-fill-color: currentColor; }

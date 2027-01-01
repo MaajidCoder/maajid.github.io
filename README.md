@@ -2,7 +2,7 @@
 
 [Live portfolio](https://maajid-hassan.jovialtrout16384.chatgpt.site)
 
-Serve this directory with `python -m http.server 8080` and open http://localhost:8080. No credentials or build step are needed. Three.js is vendored under the MIT license in three-license.txt. The WebGL scene uses a custom reflection shader with a static fallback.
+Serve this directory with `python -m http.server 8080` and open http://localhost:8080. No credentials or build step are needed. The hero uses a locally hosted 3D-style portrait based on my profile photograph.
 
 ## Recruiter walkthrough
 

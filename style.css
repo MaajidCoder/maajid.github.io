@@ -142,12 +142,6 @@ figure {
   background: radial-gradient(#b4adff40 0.8px, transparent 1px) center/20px 20px;
   isolation: isolate;
 }
-canvas {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  inset: 0;
-}
 figure:before {
   content: "";
   position: absolute;
@@ -158,12 +152,6 @@ figure:before {
     0 0 0 45px #9284ff06,
     0 0 0 46px #9381ff14;
   z-index: -1;
-}
-figure button {
-  position: absolute;
-  bottom: 3%;
-  right: 5%;
-  font-size: 12px;
 }
 button {
   font: inherit;
@@ -295,9 +283,6 @@ footer {
     max-width: 450px;
     margin: auto;
   }
-  figure button {
-    bottom: 0;
-  }
   header p {
     font-size: 16px;
   }
@@ -378,13 +363,6 @@ li::marker {
 .skills h3 {
   font-size: 23px;
 }
-.still {
-  background: center/cover url(knot.webp);
-  border-radius: 50%;
-}
-figure:has(.still) button {
-  display: none;
-}
 @media (max-width: 810px) {
   .job,
   .skills {
@@ -409,3 +387,12 @@ figure:has(.still) button {
     transition: none;
   }
 }
+.portrait {
+  width: 74%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(125deg,#b29aff,#383058 42%,#69ebe8);
+  box-shadow: 0 22px 60px #040615aa, 18px 2px 48px #45edff21, -14px -6px 44px #ab73ff35;
+}
+#contact > div:first-child a {display:inline-block; margin: 5px 0}
